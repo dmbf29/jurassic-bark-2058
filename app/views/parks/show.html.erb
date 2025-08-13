@@ -1,0 +1,28 @@
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(<%= @park.banner_url %>);">
+  <div class="container">
+    <h1><%= @park.name %></h1>
+    <p>One person's park is another dinosaur's restaurant</p>
+    <%= link_to 'Clone Dinosaur', new_park_dinosaur_path(@park), class: 'btn btn-danger'  %>
+  </div>
+</div>
+<div class="container my-3">
+  <div class="cards">
+    <% @park.dinosaurs.each do |dinosaur| %>
+      <div class="card-category" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(<%= dinosaur.image_url %>)">
+        <%= dinosaur.name %>
+        <%= link_to dinosaur_path(dinosaur), class: 'card-remove-link', data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to set it 'free'?"} do  %>
+          <i class="fa-solid fa-meteor"></i>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <div class="row justify-content-center mt-3">
+    <div class="col-12 col-sm-8 col-md-6 p-3 bg-white border rounded">
+      <%= simple_form_for [@park, @dinosaur] do |f| %>
+        <%= f.input :name %>
+        <%= f.input :image_url %>
+        <%= f.submit 'Clone', class: 'btn btn-danger mt-3' %>
+      <% end %>
+    </div>
+  </div>
+</div>

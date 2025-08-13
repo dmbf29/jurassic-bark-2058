@@ -1,0 +1,8 @@
+<div class="container">
+  <h1>Clone a Dino for <%= @park.name %></h1>
+  <%= simple_form_for [@park, @dinosaur] do |f| %>
+    <%= f.input :name %>
+    <%= f.input :image_url %>
+    <%= f.submit 'Clone', class: 'btn btn-danger mt-3' %>
+  <% end %>
+</div>
